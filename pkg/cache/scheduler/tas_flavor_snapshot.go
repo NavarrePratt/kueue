@@ -238,7 +238,13 @@ func (s *TASFlavorSnapshot) addCapacity(domainID utiltas.TopologyDomainID, capac
 	s.leaves[domainID].freeCapacity.Add(capacity)
 }
 
-func (s *TASFlavorSnapshot) addNonTASUsage(domainID utiltas.TopologyDomainID, usage resources.Requests) {
+func (s *TASFlavorSnapshot) addNonTASUsage(domainID utiltas.TopologyDomainID, usage resources.Requests, podLabels map[string]string) {
+	// Check if pod should be ignored for capacity calculations
+	if val, exists := podLabels[kueue.IgnoreForCapacityLabel]; exists && val == "true" {
+		s.log.V(3).Info("ignoring pod capacity due to ignore label", "domain", domainID, "usage", usage)
+		return
+	}
+
 	// The usage for non-TAS pods is only accounted for "TAS" nodes  - with at
 	// least one TAS pod, and so the addCapacity function to initialize
 	// freeCapacity is already called.

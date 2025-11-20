@@ -90,6 +90,17 @@ const (
 	// PodSetGroupName is an annotation indicating the name of the group of PodSets. PodSet Group
 	// is a unit flavor assignment and topology domain fitting.
 	PodSetGroupName = "kueue.x-k8s.io/podset-group-name"
+
+	// IgnoreForCapacityLabel is a label that can be set on Pods to indicate that
+	// their resource usage should be ignored when calculating available capacity
+	// for Topology Aware Scheduling. This is intended for use with low-priority
+	// pods (e.g., health checks, monitoring) that should be preemptible by
+	// higher-priority workloads.
+	//
+	// WARNING: This label should only be used on pods with low Kubernetes priority
+	// that can be safely preempted by kube-scheduler. Misuse of this label on
+	// high-priority pods can lead to over-admission and scheduling conflicts.
+	IgnoreForCapacityLabel = "kueue.x-k8s.io/ignore-for-capacity"
 )
 
 // TopologySpec defines the desired state of Topology

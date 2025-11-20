@@ -159,7 +159,7 @@ func (c *TASFlavorCache) snapshotForNodes(log logr.Logger, nodes []corev1.Node, 
 		if domainID, ok := nodeToDomain[pod.Spec.NodeName]; ok {
 			requests := resourcehelpers.PodRequests(&pod, resourcehelpers.PodResourcesOptions{})
 			usage := resources.NewRequests(requests)
-			snapshot.addNonTASUsage(domainID, usage)
+			snapshot.addNonTASUsage(domainID, usage, pod.Labels)
 		}
 	}
 	return snapshot
